@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>현재 상영 영화 - Netflix Style</title>
+    <meta name="description" content="현재 상영 중인 영화를 Netflix 스타일로 확인하세요">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <h1 class="logo">MOVIEFLIX</h1>
+            <nav class="nav">
+                <a href="#" class="nav-link active">현재 상영작</a>
+                <a href="#" class="nav-link">인기 영화</a>
+                <a href="#" class="nav-link">개봉 예정</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h2 class="hero-title">지금 상영 중인 영화</h2>
+            <p class="hero-description">최신 개봉작을 만나보세요</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">현재 상영 중</h2>
+                <div class="movie-count" id="movieCount">영화를 불러오는 중...</div>
+            </div>
+
+            <!-- Loading Spinner -->
+            <div class="loading" id="loading">
+                <div class="spinner"></div>
+                <p>영화 정보를 불러오는 중...</p>
+            </div>
+
+            <!-- Movies Grid -->
+            <div class="movies-grid" id="moviesGrid"></div>
+
+            <!-- Error Message -->
+            <div class="error-message" id="errorMessage">
+                <p>영화를 불러오는 중 오류가 발생했습니다.</p>
+                <button class="retry-btn" onclick="location.reload()">다시 시도</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Movie Detail Modal -->
+    <div class="modal" id="movieModal">
+        <div class="modal-overlay" onclick="closeModal()"></div>
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">×</button>
+            <div class="modal-body" id="modalBody"></div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 MOVIEFLIX. Powered by TMDB API</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
